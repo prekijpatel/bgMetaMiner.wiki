@@ -35,7 +35,7 @@ Yes, there are ongoing efforts to improve metadata submission for newer genomes.
 Adding to the challenge, the metadata often doesn’t allow for multi-parameter sorting in a straightforward way. 
 > Let’s say you’re looking for _E. coli_ genomes isolated from fecal samples with an L50 score below 100. You might find 500 fecal isolates, only to discover that just 25 meet your assembly criteria. You’ll need to adjust your filters repeatedly — loosening or tightening thresholds — to arrive at a usable subset. Doing this across multiple parameters, using plain-text metadata files, quickly becomes tedious and error-prone.
 
-Altogether, these make the process or sorting the necessary genome subset from entire pool an uphill battle.
+Altogether, these make the process of sorting the necessary genome subset from entire pool an uphill battle.
 
 ## Solution MetaMiner offers
 MetaMiner is built to take the edge off this initial chaos 🧹.
