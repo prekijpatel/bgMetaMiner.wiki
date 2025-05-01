@@ -8,7 +8,7 @@ MetaMiner works through these inconsistencies in _isolation source_ data and arr
 
 ## How MetaMiner does it? 🔍
 
-So, to make sense of this chaos, we worked around multiple metadata fields to derive the structured _isolation source_. After plenty of trial and error, we narrowed it down to three metadata fields: 
+So, to make sense of this chaos, we worked around multiple metadata fields to derive the structured _isolation source_. After plenty of trial and error, we narrowed it down to three metadata fields:
 
 * `host`, 
 * `host_disease`, and 
@@ -20,17 +20,17 @@ In many cases, values for one or more of these fields are missing or vague. Thus
 
 Every raw data entry (combination of `host`, `host_disease`, and `isolation_source`) is matched against a huge internal dictionary. This dictionary is a map of known terms, synonyms, misspellings, strange abbreviations, and all the weird stuff that we've seen in the wild 🐾. The matching is done using the [rapidfuzz](https://pypi.org/project/RapidFuzz/) library along with empirical thresholds to handle close-but-not-quite matches. 
 
-From the raw entry, the algorithm derives a _four-leveled_ classification. The first level broadly assigns each entry to a **host**—such as Hospital, Animal, Environmental, Laboratory, and so on. The remaining three levels vary depending on the identified host (described in next section!). 
+From the raw entry, the algorithm derives a _four-leveled_ classification. The first level broadly assigns each entry to a **host**—such as Hospital, Animal, Environmental, Laboratory, and so on. The remaining three levels vary depending on the identified host (described in the next section!). 
 
 **2. The Local Isolation Source Database (aka our sanity saver😇):**
 
-The earlier mentioned algorithm works well, but when you're handling thousands of genomes, matching every entry to the dictionary can take a bit of time. (We’re talking minutes—not hours—but we’d love to get it down to few seconds🫣) Thus, to speed things up, we have built a local database. This database contains pre-processed combinations of `host`, `host_disease`, and `isolation_source`—essentially a giant key-value map of real-world metadata we've already seen and dealt with.
+The earlier mentioned algorithm works well, but when you're handling thousands of genomes, matching every entry to the dictionary can take a bit of time. (We’re talking minutes—not hours—but we’d love to get it down to few seconds 🫣) Thus, to speed things up, we have built a local database. This database contains pre-processed combinations of `host`, `host_disease`, and `isolation_source`—essentially a giant key-value map of real-world metadata we've already seen and dealt with.
 
 We had built this by running MetaMiner's algorithm on a fairly large collection of metadata and with a bit of manual curation. So now, when MetaMiner encounters a combination that exists in the local database, it just grabs the pre-normalized result—fast and easy. If the combination is new, it falls back to the full dictionary-driven normalization algorithm. This hybrid approach is in hope to keep things flexible and fast.
 
 ## Categorization of Isolation Sources: Four-Level Hierarchy
 
-In order to facilitate consistenty in _isolation source_ data, we employ a four-level classification system. Each level provides increasing granularity, beginning with the `host` and culminating in the **specific anatomical or environmental origin** of the isolate. This is roughly outlined in the following figure.
+In order to facilitate consistency in _isolation source_ data, we employ a four-level classification system. Each level provides increasing granularity, beginning with the `host` and culminating in the **specific anatomical or environmental origin** of the isolate. This is roughly outlined in the following figure.
 
 ![isolation_source_categories](https://github.com/user-attachments/assets/01b23c9a-9afd-43ff-a983-2e11e8c7de92)
 
@@ -82,14 +82,14 @@ This level helps in better linking pathogens with clinical or environmental cond
 
 This is the finest level of granularity. It defines the exact material or object from which the isolate was cultured, for example:
 
-- **Clinical:**  
+- **Clinical:**
   - Blood  
   - Urine  
   - Sputum  
   - Pus  
   - Wound swab  
 
-- **Environmental:**  
+- **Environmental:**
   - Drain water  
   - Ventilator
   - Catheter
@@ -118,7 +118,7 @@ This is the top-level that defines the isolate’s origin linked to an animal
 
 This level categorizes animals based on their general ecosystem or role:
 
-1. **Livestock:** Domesticated animals reared for agriculture, dairy, or meat—e.g., cattle, poultry, pigs, goats.
+1. **Livestock:** Domesticated animals reared for agriculture, dairy, or meat—e.g., cattle, poultry, pigs, goats, etc.
 
 2. **Wild:** Animals found in natural habitats, including forest-dwelling mammals and birds.
 
@@ -132,22 +132,22 @@ This level categorizes animals based on their general ecosystem or role:
 
 This level adds further refinement by identifying specific groups within Level 2. For example:
 
-- **Livestock:**  
+- **Livestock:**
   - Bovine (e.g., cattle, buffalo)  
   - Porcine (e.g., pigs)  
   - Poultry (e.g., chicken, turkey), etc.
 
-- **Wild:**  
+- **Wild:**
   - Rodents, reptiles, wild birds, etc.
 
-- **Aquatic:**  
+- **Aquatic:**
   - Fish, Shrimp, Squid, etc.
 
 - **Companion**  
   - Canine, feline, etc.
 
 - **Insects:**
-  - Bettles, Flies, Mosquito, etc.
+  - Beetles, Flies, mosquito, etc.
 
 #### Level 4: `Actual Isolation Source`
 
@@ -189,14 +189,14 @@ This level defines **broad domains** of environmental sources, including:
 
 #### Level 3: `Specific Environmental Source`
 
-At this level, entries are refined to capture more **granular context** such as:
+At this level, entries are refined to capture more **granular context,** such as:
 
-- **Soil Types:**  
+- **Soil Types:**
   - Agricultural soil  
   - Forest soil  
   - Manure-enriched soil, etc.
 
-- **Residential Areas:**  
+- **Residential Areas:**
   - Household  
   - Care Facility, etc.
 
@@ -205,7 +205,7 @@ At this level, entries are refined to capture more **granular context** such as:
   - Dairy
   - Contaminated Vegetables
   - Restaurants
-  - Animal Feed, etc.  
+  - Animal Feed, etc.
 
 #### **Example Table for Environmental-associated Isolates**
 
@@ -247,7 +247,7 @@ This category is used when the metadata is either missing, unclear, or inconsist
 - **Only institute names** or partial identifiers
 - **Conflicting fields** (e.g., human in host but environmental keyword in isolation source)
 
-Normalization of such entries falls under the "Unknown" label by default, until manually corrected or clarified by additional metadata.
+Normalization of such entries falls under the "Unknown" label by default until manually corrected or clarified by additional metadata.
 
 #### **Example Table**
 
@@ -256,7 +256,7 @@ Normalization of such entries falls under the "Unknown" label by default, until 
 | Not available                                 | Unknown            |
 | Sequenced at VMMC, Urine                | Unknown            |
 | Isolate info not provided                     | Unknown            |
-| Fecal Sample | Unknown|
+| Fecal Sample | Unknown |
 
 ---
 
