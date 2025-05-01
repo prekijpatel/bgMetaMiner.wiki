@@ -16,17 +16,19 @@ So, to make sense of this chaos, we worked around multiple metadata fields to de
 
 In many cases, values for one or more of these fields are missing or vague. Thus, MetaMiner does not treat these as isolated fields. Instead, it takes into account all available metadata across these three fields and considers them collectively for normalization. The normalization process works as follows:
 
-**1. MetaMiner's custom-built Algorithm:**
+**MetaMiner's custom-built Algorithm:**
 
 Every raw data entry (combination of `host`, `host_disease`, and `isolation_source`) is matched against a huge internal dictionary. This dictionary is a map of known terms, synonyms, misspellings, strange abbreviations, and all the weird stuff that we've seen in the wild 🐾. The matching is done using the [rapidfuzz](https://pypi.org/project/RapidFuzz/) library along with empirical thresholds to handle close-but-not-quite matches. 
 
 From the raw entry, the algorithm derives a _four-leveled_ classification. The first level broadly assigns each entry to a **host**—such as Hospital, Animal, Environmental, Laboratory, and so on. The remaining three levels vary depending on the identified host (described in the next section!). 
 
-**2. The Local Isolation Source Database (aka our sanity saver😇):**
+**The Local Isolation Source Database (aka our sanity saver😇):**
 
 The earlier mentioned algorithm works well, but when you're handling thousands of genomes, matching every entry to the dictionary can take a bit of time. (We’re talking minutes—not hours—but we’d love to get it down to few seconds 🫣) Thus, to speed things up, we have built a local database. This database contains pre-processed combinations of `host`, `host_disease`, and `isolation_source`—essentially a giant key-value map of real-world metadata we've already seen and dealt with.
 
-We had built this by running MetaMiner's algorithm on a fairly large collection of metadata and with a bit of manual curation. So now, when MetaMiner encounters a combination that exists in the local database, it just grabs the pre-normalized result—fast and easy. If the combination is new, it falls back to the full dictionary-driven normalization algorithm. This hybrid approach is in hope to keep things flexible and fast.
+We had built this by running MetaMiner's algorithm on a fairly large collection of metadata and with a bit of manual curation. So now, when MetaMiner encounters a combination that exists in the local database, it just grabs the pre-normalized result—fast and easy. 
+
+If the combination is new, it falls back to the full dictionary-driven normalization algorithm. This hybrid approach is in hope to keep things flexible and fast.
 
 ## Categorization of Isolation Sources: Four-Level Hierarchy
 
@@ -231,7 +233,7 @@ Unlike other categories, laboratory-associated isolates are treated as a **flat 
 
 #### **Example Table for Laboratory-based Isolates**
 
-| Raw Metadata Entry                            | Normalized Output                   |
+| Raw Metadata | Level 1|
 |----------------------------------------------|-------------------------------------|
 | *E. coli* K-12 MG1655                         | Laboratory-associated               |
 | ATCC 25922, antimicrobial susceptibility test | Laboratory-associated               |
@@ -251,7 +253,7 @@ Normalization of such entries falls under the "Unknown" label by default until m
 
 #### **Example Table**
 
-| Raw Metadata Entry                            | Normalized Output  |
+| Raw Metadata                       | Level 1  |
 |----------------------------------------------|--------------------|
 | Not available                                 | Unknown            |
 | Sequenced at VMMC, Urine                | Unknown            |
