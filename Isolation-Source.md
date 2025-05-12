@@ -46,12 +46,7 @@ Hospital-associated isolates in MetaMiner refer to bacteria derived either from 
 
 #### Level 1: `Host` = `Hospital-associated`
 
-This is the top-level classification that broadly defines the source as being related to a hospital setting. It includes any isolate obtained from:
-
-- Patient
-- Hospital infrastructure or Equipments
-
-All such isolates are grouped under the umbrella term `Hospital-associated`.
+This is the top-level classification that broadly defines the source as being related to a hospital setting. It includes any isolate obtained from patient and hospital infrastructure or equipments. All such isolates are grouped under the umbrella term `Hospital-associated`.
 
 #### Level 2: `host_category` = `identified category`
 
