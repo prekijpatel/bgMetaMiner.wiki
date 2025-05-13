@@ -25,7 +25,7 @@ For Linux, install using:
    ```bash
    sudo dpkg -i MetaMiner.deb
    ```
-3. Once installed, launch MetaMiner either from Start Menu or Desktop.
+3. Once installed, launch MetaMiner as administrator from Start Menu or Desktop.
 
 ---
 
