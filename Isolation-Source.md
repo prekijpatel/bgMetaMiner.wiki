@@ -34,7 +34,8 @@ If the combination is new, it falls back to the full dictionary-driven normaliza
 
 In order to facilitate consistency in _isolation source_ data, we employ a four-level classification system. Each level provides increasing granularity, beginning with the `host` and culminating in the **specific anatomical or environmental origin** of the isolate. This is roughly outlined in the following figure.
 
-![isolation_source_categories](https://github.com/user-attachments/assets/01b23c9a-9afd-43ff-a983-2e11e8c7de92)
+![Isolation source hierarchy](https://github.com/user-attachments/assets/bfbf8ece-1b43-49a8-b49c-ef25d6d7ac85)
+
 
 Now, let's clarify what is there in each of the categories.
 
