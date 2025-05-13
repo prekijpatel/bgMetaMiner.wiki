@@ -15,7 +15,7 @@ Welcome to MetaMiner! This guide will walk you through installing, setting up, a
 ## Installation🛠️
 
 This repository provides two prebuilt installers📦:
-- **Windows**: [`MetaMiner.exe`](https://github.com/prekijpatel/MetaMiner/releases)
+- **Windows**: [`MetaMiner.exe`](https://github.com/prekijpatel/MetaMiner/releases/download/v0.1/MetaMiner.exe)
 - **Linux**: [`MetaMiner.deb`](https://github.com/prekijpatel/MetaMiner/releases) - Under development!
 
 **To install:**
