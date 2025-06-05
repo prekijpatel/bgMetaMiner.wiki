@@ -6,7 +6,7 @@ The components of the `meta-mined` dashboard are outlined below from top to bott
 
 At the very top of the dashboard, you’ll see a glowing LED-style label showing the **total number of assemblies/genomes** currently available. As you apply filters using other components of the dashboard, this number updates dynamically to reflect the current subset of data you're working with.
 
-![top_dashboard](https://github.com/user-attachments/assets/5da874c6-8303-4cce-9fd0-a1240de2308e)
+![LED](https://github.com/prekijpatel/MetaMiner/blob/main/img/LED%20Label%20SS.png)
 
 ---
 
@@ -19,7 +19,7 @@ Next, you’ll find two **radio buttons** that allow you to choose:
 
 When you toggle these options, a short message will appear letting you know _how many assemblies were included or excluded_ based on your selection.
 
-![top_dashboard_atypical_selected](https://github.com/user-attachments/assets/097b8b5e-9460-4d20-8d7f-2dc850630b6d)
+![Radio Buttons](https://github.com/prekijpatel/MetaMiner/blob/main/img/Radio%20button%20SS.png)
 
 ---
 
@@ -49,7 +49,7 @@ Just below the map, there is also a _small message bar_ displaying:
 - You can only select _oneeee_ country at a time.
 - It's not yet possible to select individual states or provinces. (coming soon! 😄)
 
-![choropleth](https://github.com/user-attachments/assets/b4081ccd-e57e-4bf4-8579-c8d40dc2a899)
+![choropleth](https://github.com/prekijpatel/MetaMiner/blob/main/img/choropleth%20map%20SS.png)
 
 ---
 ### Assembly-Level 📊
@@ -65,7 +65,7 @@ These levels reflect the continuity and completeness of the genome assembly. The
 
 At the top of the bar chart, there is a row of _checkboxes_. These can be used to select specific assembly levels, depending on your need.
 
-![assembly_level](https://github.com/user-attachments/assets/e4585050-8a16-4423-bf2d-ec558fe11f00)
+![assembly_level](https://github.com/prekijpatel/MetaMiner/blob/main/img/Assembly%20SS.png)
 
 ---
 
@@ -80,7 +80,7 @@ In most cases, both GenBank and RefSeq annotations are available for the same as
 
 Here as well, the _checkboxes_ above the chart can be used to choose the needed annotation sources.
 
-![annotation_from](https://github.com/user-attachments/assets/04283632-1277-4d12-be2c-9554df3ac537)
+![annotation_from](https://github.com/prekijpatel/MetaMiner/blob/main/img/Annotation%20SS.png)
 
 ---
 
@@ -88,7 +88,7 @@ Here as well, the _checkboxes_ above the chart can be used to choose the needed 
 
 This line chart visualizes the _number of genomes submitted over the years_. It’s especially useful when paired with the `year-range slider`, allowing you to filter the dataset by specific submission years and observe trends over time—like spikes in submissions during outbreak events.
 
-![submission_years](https://github.com/user-attachments/assets/84a3f742-3249-47ca-9018-342c20af7a21)
+![submission_years](https://github.com/prekijpatel/MetaMiner/blob/main/img/Submission%20year%20SS.png)
 
 ---
 
@@ -99,7 +99,7 @@ This chart shows how different sequencing technologies (or their combinations) h
 * Each circle represents genome assemblies submitted in a given year that were sequenced using a specific technology.
 * The _position_ of the circle shows the year, and the _size_ reflects the **log-transformed count** of assemblies.
 
-![Screenshot 2025-05-02 050939](https://github.com/user-attachments/assets/6c74040d-9a7f-45bc-b1ec-1b589b44e243)
+![Sequencing Technologies](https://github.com/prekijpatel/MetaMiner/blob/main/img/Sequencing%20Tech%20SS.png)
 
 _Note: Bubble sizes are on a **log scale**, so even small differences in size can mean big differences in actual counts. Please interpret carefully!_
 
@@ -116,7 +116,7 @@ So, to keep things streamlined:
 * We grouped all values **above 5000×** into a single bin labeled `>5000×`, which you can choose to include or exclude using a *checkbox above the chart*.
 * Assemblies *without any reported coverage depth* are also accounted for. These are *included by default*, but there's a separate checkbox to exclude them as well. A small note on the side of the chart tells you how many assemblies are missing coverage data, so you can make informed filtering decisions.
 
-![Screenshot 2025-04-30 123600](https://github.com/user-attachments/assets/98971f47-bd93-47eb-a228-662e317e7644)
+![Coverage Depth](https://github.com/prekijpatel/MetaMiner/blob/main/img/Coverage%20SS.png)
 
 ---
 
@@ -131,7 +131,7 @@ Above the plot, there are also:
 * **Two sliders** to filter assemblies based on specific *ANI identity* and *ANI coverage* ranges. The selected range is displayed right below for quick feedback.
 * **checkbox** to include or exclude assemblies *lacking ANI data*.
 
-![Screenshot 2025-04-30 133249](https://github.com/user-attachments/assets/467cfc87-5ec0-481e-baa9-1b942b322e26)
+![ANI ID Coverage](https://github.com/prekijpatel/MetaMiner/blob/main/img/ANI%20SS.png)
 
 ---
 
@@ -143,7 +143,7 @@ Each dot in the plot represents an assembly, and like before, the **color and sh
 
 You can use this plot and the `ANI Scatter Plot` to spot clusters of high-quality assemblies and navigate through filtering accordingly.
 
-![Screenshot 2025-04-30 133319](https://github.com/user-attachments/assets/da38ef6b-d4ba-4944-a0a9-200729b0f230) 
+![L50 N50](https://github.com/prekijpatel/MetaMiner/blob/main/img/L50%20N50%20SS.png) 
 
 ---
 
@@ -157,7 +157,7 @@ As similar to others,
 * Use the *range sliders* above the plots to filter values.
 * Uncheck assemblies without respective annotation data using the checkbox.
 
-![Screenshot 2025-05-02 061026](https://github.com/user-attachments/assets/931ab6c1-2c2d-4166-a02a-d350481d17ea)
+![Annotation summary](https://github.com/prekijpatel/MetaMiner/blob/main/img/CDS%20SS.png)
 
 
 This should help in gauging the general trends in gene content and catch extreme values that may signal errors or unique biology.
@@ -175,7 +175,7 @@ Just type in one or more keywords (separated by commas), and the dashboard will 
 
 > For example, if you're looking for projects that include *MDR* (multi-drug resistant) isolates, simply type `MDR` into the **Bioproject** filter. You’ll see those projects selected that matched your search.
 
-![Screenshot 2025-05-02 064514](https://github.com/user-attachments/assets/31ea3338-112d-4742-bd6d-28994d4e4e65)
+![Text Filters](https://github.com/prekijpatel/MetaMiner/blob/main/img/BioProject%20BioSample%20Filter%20SS.png)
 
 These filters are particularly helpful when narrowing down large datasets to focus on specific projects or sample types.
 
@@ -189,6 +189,6 @@ Each rectangle in the treemap represents a category or sub-category(e.g., *Anima
 
 This component is integrated with _four multi-select dropdown menus_ located nearby. Once you identify the categories you're interested in from the treemap, you can select those specific terms in the dropdowns to filter the assemblies accordingly.
 
-![Screenshot 2025-04-30 123234](https://github.com/user-attachments/assets/dfc2c255-ea4d-42d5-a57d-5861dd6f470d)
+![Tree Map](https://github.com/prekijpatel/MetaMiner/blob/main/img/Tree%20Map%20SS.png)
 
 ---
