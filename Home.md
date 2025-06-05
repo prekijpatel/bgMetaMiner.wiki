@@ -50,7 +50,7 @@ It _simply_ (okay, not that simply 😅) brings scattered, inconsistent metadata
 
 * Sequencing platforms and other technical metadata are similarly organized 🧬
 
-![graphical abstract](https://github.com/user-attachments/assets/facda47d-79f7-4503-896d-4c09c3fd6278)
+![graphical abstract](https://github.com/prekijpatel/MetaMiner/blob/main/img/graphical%20abstract.png)
 
 
 MetaMiner also features an intuitive, Dash-powered interactive dashboard called _meta-mined!_. This interface enables you to explore, filter, and analyze genome metadata across multiple parameters — all in one place. Instead of relying on spreadsheets or custom scripts, you get a streamlined, visual overview of the entire dataset which may help you make decisions faster with more clarity🎯.
