@@ -36,17 +36,17 @@ On first launch, **three windows** will appear:
 1. **MetaMiner Software Window**  
    - This is your main working interface.
 
-   ![Screenshot 2025-04-28 155250](https://github.com/user-attachments/assets/fd80aac0-4e75-45fa-ac8c-da83629afc9d)
+   ![MetaMiner GUI](https://github.com/prekijpatel/MetaMiner/blob/main/img/Metaminer%20GUI%20SS.png)
 
 3. **Log Window**📜 
    - This window keeps a live log of all operations — downloading, transforming, and analyzing — so you can monitor the progress and any errors.
 
-   ![image](https://github.com/user-attachments/assets/f172b227-2a49-434c-9341-469b0de957dd)
+   ![Log Window](https://github.com/prekijpatel/MetaMiner/blob/main/img/Log%20Window%20SS.png)
 
 3. **Folder Selection Prompt**📂  
    - You’ll be asked to **choose a location to save the data** generated during your work. Select your preferred folder.
 
-   ![Screenshot 2025-04-28 155114](https://github.com/user-attachments/assets/264d84d7-6ba4-4dfb-99e7-92f4cf705dca)
+   ![Select Folder Window](https://github.com/prekijpatel/MetaMiner/blob/main/img/Select%20Folder%20SS.png)
 
 ---
 
@@ -93,7 +93,7 @@ While, if you don’t have the metadata, you can _load the metadata from NCBI se
 - The _Log Window_ will start showing messages, including the elapsed time.
 - When downloading is finished, a completion message will appear in the Log window.
 
-![Screenshot 2025-04-28 170759_download](https://github.com/user-attachments/assets/47637018-0bfe-48c5-bcef-566a1950d096)
+![Downloading Completed Log](https://github.com/prekijpatel/MetaMiner/blob/main/img/Log%20Window%20Logging.png)
 
 
 ### 2. Transforming Metadata
@@ -109,7 +109,7 @@ While, if you don’t have the metadata, you can _load the metadata from NCBI se
 
 - When the process is complete, the Log Window will show an update, and you’ll also see an `Explore Data` option at the bottom of the log window.
 
-![Screenshot 2025-04-28 180007_explore data](https://github.com/user-attachments/assets/c46ed966-fc19-4f18-a3f2-8148c99028c9)
+![Explore Data Button in Log Window](https://github.com/prekijpatel/MetaMiner/blob/main/img/Log%20Window%20showing%20completed%20extraction.png)
 
 Clicking `Explore Data` will take you to the next step.
 
@@ -117,10 +117,10 @@ Clicking `Explore Data` will take you to the next step.
 
 This entire [process of normalization](https://github.com/prekijpatel/MetaMiner/wiki/How-MetaMiner-Works%3F) runs in the background, and once finished, it prompts a [dashboard](https://github.com/prekijpatel/MetaMiner/wiki/meta%E2%80%90mined-Dashboard) with the entire metadata plotted in one or more forms. 
 
-![Screenshot 2025-04-28 _ dash](https://github.com/user-attachments/assets/1231baa1-ebe7-429a-9e71-252247d7be7c)
+![Dash Started Log](https://github.com/prekijpatel/MetaMiner/blob/main/img/Log%20window%20showing%20dash%20started.png)
 
 
-![Screenshot 2025-04-28 190406 dashboard](https://github.com/user-attachments/assets/e0de7bf8-9df4-4946-a56e-e40345dc7463)
+![Dashboard SS](https://github.com/prekijpatel/MetaMiner/blob/main/img/Dashboard%20SS.png)
 
 From the `meta-mined` dashboard, use:
 
