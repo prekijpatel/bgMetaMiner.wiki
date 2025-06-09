@@ -13,14 +13,14 @@ Take a look at what is typically encountered:
 |-----|-----|-----|-----|-----|-----|-----|-----|
 | A | stool sample | 96 | Human | USA:CA | NA | Illumina NovaSeq | 50x |
 | B | fecal material | 87 | Homo sapiens | United States: Hospital | diarrhea | HiSeq2000 | Not provided |
-| C | gut | 105 | NA | Delhi, India | NA | Oxford Nanopore MinION | 18x |
-| D | GIT content (mouse) | 92 | Mus musculus | GER-Bavaria | NA | PacBio RSII | 100x |
+| C | gut | 2 | NA | Delhi, India | NA | Oxford Nanopore MinION | 18x |
+| D | GIT content (mouse) | 1 | Mus musculus | GER-Bavaria | NA | PacBio RSII | 100x |
 | E | human_stool | 115 | Homo Sapien | India: Maharashtra | fever (reported) | Illumina MiSeq | 0x |
-| F | Sample from intestine | 89 | h. sapiens | New York, USA | gastroenteritis | Illumina + Nanopore (hybrid) | 200x |
+| F | Sample from intestine | 1 | h. sapiens | New York, USA | gastroenteritis | Illumina + Nanopore (hybrid) | 200x |
 | G | feces | 93 | Homo sapiens | unknown | suspected cholera | Not stated | 75x |
 | H | faecal (unsure source) | 100 | human | UK (rural village) | NA | Illumina NextSeq | 500000x |
-| I | fecal swab | 98 | Human | China-Taiwan | none | BGI | 60x |
-| J | lower gut isolate | 101 | Homo sapiens | São Paulo, Brazil | enteritis | Ion Torrent | 30x |
+| I | fecal swab | 42 | Human | China-Taiwan | none | BGI | 60x |
+| J | lower gut isolate | 105 | Homo sapiens | São Paulo, Brazil | enteritis | Ion Torrent | 30x |
 
 Even within this small subset, inconsistencies are evident: spelling variants ("stool" vs "feces" vs "faecal"), inconsistent or malformed host names ("Human," "h. sapiens," "Homo Sapien"), and ambiguous source descriptions ("gut," "Sample from intestine"). Mapping these to proper ontologies becomes increasingly difficult. In more complex datasets, these issues compound rapidly. And when you're just starting out, this messiness can ruin the momentum.
 
