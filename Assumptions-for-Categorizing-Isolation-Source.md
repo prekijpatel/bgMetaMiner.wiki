@@ -1,4 +1,4 @@
-**⚠️ CAUTION ⚠️** **This page is still being updated constantly.**
+## # **⚠️ CAUTION ⚠️** **This page is still being updated constantly.**
 
 
 Normalizing the isolation source data was quite difficult because the entries were very inconsistent. To achieve meaningful standardization, we had to make several assumptions and define rules based on recurring patterns observed in the dataset. While some of these assumptions might seem complex when explained, they allowed us to simplify and categorize highly heterogeneous data into formats suitable for downstream analysis.
