@@ -118,8 +118,8 @@ HUS is typically a complication of "STEC/EHEC Infections", which are gastrointes
 | **host**     | **host\_disease**                    | **isolation\_source** | **level1**          | **level2**                  | **level3**                     | **level4** |
 | ------------ | ------------------------------------ | --------------------- | ------------------- | --------------------------- | ------------------------------ | ---------- |
 | Homo sapiens | *Klebsiella pneumoniae* BSI       | venous catheter       | Hospital-associated | Human Clinical Sample       | Bacteremia                     | Catheter   |
-| Homo sapiens | Venous catheter associated infection | venous catheter       | Hospital-associated | Hospital Environment Sample | Catheter-associated Infections | Catheter   |
-| Homo sapiens | Pyelonephritis, Kidney Failure, Chronic cystitis | Catheter(Urine)       | Hospital-associated | Hospital Environment Sample | Kidney Disorders | Catheter   |
+| Homo sapiens | Venous catheter associated infection | venous catheter       | Hospital-associated | Human Clinical Sample | Catheter-associated Infections | Catheter   |
+| Homo sapiens | Pyelonephritis, Kidney Failure, Chronic cystitis | Catheter(Urine)       | Hospital-associated | Human Clinical Sample | Kidney Disorders | Catheter   |
 | Homo sapiens | Unknown                              | venous catheter       | Hospital-associated | Hospital Environment Sample | Infusion and IV Equipment      | Catheter   |
 | Homo sapiens | Unknown                              | venous catheter tip   | Hospital-associated | Hospital Environment Sample | Infusion and IV Equipment      | Catheter   |
 
