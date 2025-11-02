@@ -165,13 +165,6 @@ HUS is typically a complication of "STEC/EHEC Infections", which are gastrointes
 
 ---
 
-**`Placenta` and `umbilical cord` samples from animals are categorized under `tissues`.**
-
-* When the isolation source is "placenta" or "umbilical cord" and the host is an animal, the sample is categorized under the general class of `tissues`. (We are in process of adding them!)
-* However, in `Human-associated` cases, "placenta" and "umbilical cord" are given their own distinct category, as they are often studied independently in clinical and neonatal microbiology, and thus merit finer granularity.
-
----
-
 **Deer samples are categorized as `Livestock`.**
 * While it is understood that deer can be either wild or farm-bred, the current normalization does not distinguish between wild and domesticated deer.
 
