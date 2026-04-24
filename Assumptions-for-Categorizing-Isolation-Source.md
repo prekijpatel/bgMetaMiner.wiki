@@ -165,14 +165,10 @@ HUS is typically a complication of "STEC/EHEC Infections", which are gastrointes
 
 ---
 
-**Deer samples are categorized as `Livestock`.**
+**Deer samples are categorized as `Wild`.**
 * While it is understood that deer can be either wild or farm-bred, the current normalization does not distinguish between wild and domesticated deer.
 
 ---
-
-**All swab samples are categorized simply as `Swab` in animals.**
-* For `animal-associated` data, all sample types containing "swab" (e.g., rectal swab, nasal swab, skin swab, etc.) are categorized under a single type: `Swab`.
-* This approach is adopted to simplify the classification due to the high diversity of animal species and anatomical variations across taxa (livestock, wild animals, birds, insects, etc.).
 
 
 ### for `host` = `Environment-associated`
@@ -182,7 +178,7 @@ HUS is typically a complication of "STEC/EHEC Infections", which are gastrointes
 
 ---
 
-**Soil aamples associated with `Fruits` or `Vegetables` are categorized as `Agricultural Soil`.**
+**Soil samples associated with `Fruits` or `Vegetables` are categorized as `Agricultural Soil`.**
 * Soil samples linked to fruits or vegetables (whether from farming, cultivation, or harvest environments) are categorized under "Agricultural Soil".
   
 ---
