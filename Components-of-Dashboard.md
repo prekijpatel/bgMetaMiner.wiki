@@ -189,6 +189,10 @@ Each rectangle in the treemap represents a category or sub-category(e.g., *Anima
 
 This component is integrated with _four multi-select dropdown menus_ located nearby. Once you identify the categories you're interested in from the treemap, you can select those specific terms in the dropdowns to filter the assemblies accordingly.
 
-![Tree Map](https://github.com/prekijpatel/MetaMiner/blob/main/img/Tree%20Map%20SS.png)
+Additionally, you can also filter based on the softmax confidence provided by classifier for each level.
+
+![Tree Map](
+<img width="1890" height="1012" alt="image" src="https://github.com/user-attachments/assets/77abbf6c-d3bf-45b6-b0d8-bd660caaa82e" />
+)
 
 ---
