@@ -1,33 +1,8 @@
 
-Welcome to MetaMiner! This guide will walk you through installing, setting up, and using the MetaMiner tool for metadata exploration.
+Welcome to MetaMiner! This guide will walk you through using the MetaMiner GUI tool for metadata exploration.
 
-## Minimum System Requirements
+🚧 **GUI visuals have been updated in newer vesion, however functionality and usage remains same.** 🚧
 
-|Component | Minimum Requirement | Notes|
-|-- | -- | --|
-|CPU | Intel Core i5 (8th Generation)| -|
-|RAM | 8 GB | 16 GB or higher is recommended|
-|Storage | At least 2 GB free disk space | SSD recommended for faster file operations|
-|Internet | Required for metadata download | Offline use possible after download|
-
-⚡ _Note_ : For larger datasets (_E. coli_ or _Salmonella_ or any other where genome no. is 50,000+), a system with 16 GB RAM or more would be required.
-
-## Installation🛠️
-
-This repository provides two prebuilt installers📦:
-- **Windows**: [`MetaMiner.exe`](https://github.com/prekijpatel/MetaMiner/releases/download/v0.1/MetaMiner.exe)
-- **Linux**: [`MetaMiner.deb`](https://github.com/prekijpatel/MetaMiner/releases) - Under development!
-
-**To install:**
-1. Download the appropriate installer for your system.
-2. For Windows: double-click the `.exe` file and follow the instructions. 
-For Linux, install using:
-   ```bash
-   sudo dpkg -i MetaMiner.deb
-   ```
-3. Once installed, launch MetaMiner as administrator from Start Menu or Desktop.
-
----
 
 ## Running the app
 
