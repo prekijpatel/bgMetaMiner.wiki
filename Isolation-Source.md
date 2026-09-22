@@ -4,31 +4,17 @@ But here's the problem: in our experience, the _isolation source_ metadata is th
 
 > For example, if an Organism is from Blood from a Septic patient, the information could be there as "blood", "blood stream", "hemoculture", "blood culture", or a descriptive entry, like "blood sample from a patient (age 55) with bacteremia and was given X antibiotic". We, no way, are saying that giving more information is bad, this actually helps understanding the context better, but when we are looking at hundreds or thousands of genome and want to sort them based on certain criteria quickly, these inconsistencies become very challenging. 
 
-MetaMiner works through these inconsistencies in _isolation source_ data and arranges the data into structured, semantically rationalized categories.
+bgMetaMiner works through these inconsistencies in _isolation source_ data and arranges the data into structured, semantically rationalized categories.
 
-## How MetaMiner does it? 🔍
+## How bgMetaMiner does it? 🔍
 
-So, to make sense of this chaos, we worked around multiple metadata fields to derive the structured _isolation source_. After plenty of trial and error, we narrowed it down to three metadata fields:
+So, to make sense of this chaos, we worked around multiple metadata fields to derive the curated structured _isolation source_. After plenty of trial and error, we narrowed it down to three metadata fields:
 
 * `host`, 
 * `host_disease`, and 
 * `isolation_source` 
 
-In many cases, values for one or more of these fields are missing or vague. Thus, MetaMiner does not treat these as isolated fields. Instead, it takes into account all available metadata across these three fields and considers them collectively for normalization. The normalization process works as follows:
-
-**MetaMiner's custom-built Algorithm:**
-
-Every raw data entry (combination of `host`, `host_disease`, and `isolation_source`) is matched against a huge internal dictionary. This dictionary is a map of known terms, synonyms, misspellings, strange abbreviations, and all the weird stuff that we've seen in the wild 🐾. The matching is done using the [rapidfuzz](https://pypi.org/project/RapidFuzz/) library along with empirical thresholds to handle close-but-not-quite matches. 
-
-From the raw entry, the algorithm derives a _four-leveled_ classification. The first level broadly assigns each entry to a **host**—such as Hospital, Animal, Environmental, Laboratory, and so on. The remaining three levels vary depending on the identified host (described in the next section!). 
-
-**The Local Isolation Source Database (aka our sanity saver😇):**
-
-The earlier mentioned algorithm works well, but when you're handling thousands of genomes, matching every entry to the dictionary can take a bit of time. (We’re talking minutes—not hours—but we’d love to get it down to few seconds 🫣) Thus, to speed things up, we have built a local database. This database contains pre-processed combinations of `host`, `host_disease`, and `isolation_source`—essentially a giant key-value map of real-world metadata we've already seen and dealt with.
-
-We had built this by running MetaMiner's algorithm on a fairly large collection of metadata and with a bit of manual curation. So now, when MetaMiner encounters a combination that exists in the local database, it just grabs the pre-normalized result—fast and easy. 
-
-If the combination is new, it falls back to the full dictionary-driven normalization algorithm. This hybrid approach is in hope to keep things flexible and fast.
+In many cases, values for one or more of these fields are missing or vague. Thus, bgMetaMiner does not treat these as isolated fields. Instead, it takes into account all available metadata across these three fields and considers them collectively for normalization. Every raw data entry (combination of `host`, `host_disease`, and `isolation_source`) is supplied to a fine-tuned `SciBERT` transformer, which gives back a _four-leveled_ classification for particular genome. The first level broadly assigns each entry to a **host**—such as Hospital, Animal, Environmental, Laboratory, and so on. The remaining three levels vary depending on the identified host (described in the next section!). 
 
 ## Categorization of Isolation Sources: Four-Level Hierarchy
 
@@ -43,7 +29,7 @@ Now, let's clarify what is there in each of the categories.
 
 ### Hospital-associated Isolates
 
-Hospital-associated isolates in MetaMiner refer to bacteria derived either from human patients or from hospital environments. The contents of each classification level for this `host` are detailed below.
+Hospital-associated isolates in bgMetaMiner refer to bacteria derived either from human patients or from hospital environments. The contents of each classification level for this `host` are detailed below.
 
 #### Level 1: `Host` = `Hospital-associated`
 
@@ -51,7 +37,7 @@ This is the top-level classification that broadly defines the source as being re
 
 #### Level 2: `host_category` = `identified category`
 
-Here, MetaMiner distinguishes the _origin of the sample_ within the hospital context. It includes the following three broad categories:
+Here, bgMetaMiner distinguishes the _origin of the sample_ within the hospital context. It includes the following three broad categories:
 
 1. **Human Clinical Samples:** Isolates obtained from adult or general patient populations.
    
@@ -162,7 +148,7 @@ This level captures the _exact biological material_ or sample site. Examples inc
 |--------------|----------|----------|----------|----------|
 | *Boas taurus, abscess, pus* | Animal-associated | Livestock | Bovine | Pus |
 | *Gallus gallus, fecal sample* | Animal-associated | Livestock | Poultry | Feces |
-| *Canine wound swab* | Animal-associated | Companion | Canine | Swab |
+| *Canine wound swab* | Animal-associated | Companion | Canine | Wound Swab |
 | *chicken meatball* | Animal-associated | Livestock | Poultry | Meat/Organ |
 | *Boot Swab from Poultry* | Animal-associated | Livestock | Poultry | Breeding/Hospital Environment Sample |
 
@@ -170,7 +156,7 @@ This level captures the _exact biological material_ or sample site. Examples inc
 
 ### **Environment-associated Isolates**
 
-Environment-associated isolates belong to the most diverse and challenging category for normalization. Plus, in our experience, metadata entries for these isolates tend to be more descriptive—and often more inconsistent—than those for animal- or hospital-associated samples. This category encompasses a wide range of sources, including rivers, soil, air, industrial waste, sewage, and even bioreactors. Because of which, introducing finer granularity would have required an exceptionally large and detailed dictionary, which is currently not feasible. Therefore, for Environment-associated isolates, MetaMiner uses a three-level classification structure.
+Environment-associated isolates belong to the most diverse and challenging category for normalization. Plus, in our experience, metadata entries for these isolates tend to be more descriptive—and often more inconsistent—than those for animal- or hospital-associated samples. This category encompasses a wide range of sources, including rivers, soil, air, industrial waste, sewage, and even bioreactors. Because of which, introducing finer granularity would have required an exceptionally large and detailed dictionary, which is currently not feasible. Therefore, for Environment-associated isolates, bgMetaMiner uses a three-level classification structure.
 
 #### Level 1: `host` = `Environment-associated`
 
@@ -211,8 +197,6 @@ At this level, entries are refined to capture more **granular context,** such as
 |--------------|----------|----------|----------|
 | *Agricultural soil from paddy field* | Environment-associated | Soil | Paddy Soil |
 | *River sediment sample* | Environment-associated | Soil | Sedimentary Soil |
-| *Municipal wastewater sludge* | Environment-associated | Water | Wastewater sludge |
-
 ---
 
 ### Laboratory-based Isolates
