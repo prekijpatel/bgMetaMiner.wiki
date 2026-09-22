@@ -37,8 +37,8 @@ Adding to the challenge, the metadata often doesn’t allow for multi-parameter 
 
 Altogether, these make the process of sorting the necessary genome subset from entire pool an uphill battle.
 
-## Solution MetaMiner offers
-MetaMiner is built to take the edge off this initial chaos 🧹.
+## Solution bgMetaMiner offers
+bgMetaMiner is built to take the edge off this initial chaos 🧹.
 
 It helps you retrieve genome metadata in bulk from public databases and organizes it in a way that’s easier to work with — without losing the original raw data 🧾. Instead of scrolling through inconsistent entries, you get a cleaned-up, normalized version alongside the original, so nothing is lost — just made more usable.
 
@@ -50,19 +50,19 @@ It _simply_ (okay, not that simply 😅) brings scattered, inconsistent metadata
 
 * Sequencing platforms and other technical metadata are similarly organized 🧬
 
-![graphical abstract](https://github.com/prekijpatel/MetaMiner/blob/main/img/graphical%20abstract.png)
+![graphical abstract](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/graphical%20abstract.png)
 
 
-MetaMiner also features an intuitive, Dash-powered interactive dashboard called _meta-mined!_. This interface enables you to explore, filter, and analyze genome metadata across multiple parameters — all in one place. Instead of relying on spreadsheets or custom scripts, you get a streamlined, visual overview of the entire dataset which may help you make decisions faster with more clarity🎯.
+bgMetaMiner also features an intuitive, Dash-powered interactive dashboard called _meta-mined!_. This interface enables you to explore, filter, and analyze genome metadata across multiple parameters — all in one place. Instead of relying on spreadsheets or custom scripts, you get a streamlined, visual overview of the entire dataset which may help you make decisions faster with more clarity🎯.
 
 ## Important caveats
-While MetaMiner does a lot to simplify metadata exploration, it’s important to keep in mind a few limitations.
+While bgMetaMiner does a lot to simplify metadata exploration, it’s important to keep in mind a few limitations.
 
-Genome metadata — especially from public repositories — is wildly inconsistent. Since many fields are filled through free-form text, the same concept can be written in dozens of different ways. We've done our best to normalize and group similar entries with our educated guesses and patterns drawn from noisy inputs. This is helpful but definitely not foolproof. Currently, MetaMiner uses a combination of rule-based logic, manual curation and NLPs(and soon, we might even bring in LLMs 😎). 
+Genome metadata — especially from public repositories — is wildly inconsistent. Since many fields are filled through free-form text, the same concept can be written in dozens of different ways. We've done our best to normalize and group similar entries with our educated guesses and patterns drawn from noisy inputs. This is helpful but definitely not foolproof. Currently, bgMetaMiner uses a combination of rule-based logic, manual curation and NLPs(and soon, we might even bring in LLMs 😎). 
 
 Also, while the normalization is designed to make filtering easier, it does not replace domain expertise. So, please cross-check your results. We recommend taking a bird's-eye view of the filtered datasets before drawing conclusions or proceeding with downstream analysis. This tool is meant to give you a strong head start — to reduce manual wrangling and speed up the initial exploration process.
 
 ## Collaborations 🤝
-MetaMiner was born out of a real need. We're not software engineers by training—we're microbiologists trying to bridge a gap we've personally felt. MetaMiner reflects that spirit: practical, imperfect, and built from the perspective of people who’ve wrestled with messy metadata one too many times.
+bgMetaMiner was born out of a real need. We're not software engineers by training—we're microbiologists trying to bridge a gap we've personally felt. bgMetaMiner reflects that spirit: practical, imperfect, and built from the perspective of people who’ve wrestled with messy metadata one too many times.
 
-That said, there’s still a lot MetaMiner could do. From smoother visuals to a snappier interface and more efficient pipelines — we have got a wish list 😅. But honestly, some of the most game-changing ideas often come from fresh eyes and different perspectives — maybe yours. So if you're a bioinformatician, a fellow microbiologist, a developer, or someone in between, we’d love to hear from you. Whether it’s feedback, feature ideas, bug reports, or collaboration proposals — we are all ears.
+That said, there’s still a lot bgMetaMiner could do. From smoother visuals to a snappier interface and more efficient pipelines — we have got a wish list 😅. But honestly, some of the most game-changing ideas often come from fresh eyes and different perspectives — maybe yours. So if you're a bioinformatician, a fellow microbiologist, a developer, or someone in between, we’d love to hear from you. Whether it’s feedback, feature ideas, bug reports, or collaboration proposals — we are all ears.
