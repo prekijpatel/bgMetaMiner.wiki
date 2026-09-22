@@ -6,7 +6,7 @@ The components of the `meta-mined` dashboard are outlined below from top to bott
 
 At the very top of the dashboard, you’ll see a glowing LED-style label showing the **total number of assemblies/genomes** currently available. As you apply filters using other components of the dashboard, this number updates dynamically to reflect the current subset of data you're working with.
 
-![LED](https://github.com/prekijpatel/MetaMiner/blob/main/img/LED%20Label%20SS.png)
+![LED](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/LED%20Label%20SS.png)
 
 ---
 
@@ -19,7 +19,7 @@ Next, you’ll find two **radio buttons** that allow you to choose:
 
 When you toggle these options, a short message will appear letting you know _how many assemblies were included or excluded_ based on your selection.
 
-![Radio Buttons](https://github.com/prekijpatel/MetaMiner/blob/main/img/Radio%20button%20SS.png)
+![Radio Buttons](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/Radio%20button%20SS.png)
 
 ---
 
@@ -44,12 +44,12 @@ Just below the map, there is also a _small message bar_ displaying:
 - The _total isolates_ (after all filters are applied!)
 - The _isolates without the geographical data_ that excluded from the map due to missing information
 
-> **Side Note**: The Plotly package used for this visualization does not natively support country-level views. In our dashboard, this functionality is enabled through *custom `GeoJSON` files*. These files were extracted and [generated](https://github.com/prekijpatel/MetaMiner/blob/main/MetaMiner%20Supplementary%20Files/building_geojson_from_gpkg.ipynb) from the [`GADM geopackage`](https://gadm.org/download_world.html), which offers detailed administrative boundaries. We further *manually curated* these `GeoJSONs` to ensure that every region at the ADM1 level (such as states or provinces) includes the correct `ISO codes`. Some of the files which lacked the proper geographical structure were rebuilt using `geoJSONs` from the [https://simplemaps.com/](https://simplemaps.com/). This ensures accurate linking between normalized data and geographic plots. Additionally, these `GeoJSONs` may be useful for other applications. If you'd like to use them, they are included in the supporting materials.
+> **Side Note**: The Plotly package used for this visualization does not natively support country-level views. In our dashboard, this functionality is enabled through *custom `GeoJSON` files*. These files were extracted and [generated](https://github.com/prekijpatel/bgMetaMiner/blob/main/bgMetaMiner%20Supplementary%20Files/building_geojson_from_gpkg.ipynb) from the [`GADM geopackage`](https://gadm.org/download_world.html), which offers detailed administrative boundaries. We further *manually curated* these `GeoJSONs` to ensure that every region at the ADM1 level (such as states or provinces) includes the correct `ISO codes`. Some of the files which lacked the proper geographical structure were rebuilt using `geoJSONs` from the [https://simplemaps.com/](https://simplemaps.com/). This ensures accurate linking between normalized data and geographic plots. Additionally, these `GeoJSONs` may be useful for other applications. If you'd like to use them, they are included in the supporting materials.
 #### Current Limitations:
 - You can only select _oneeee_ country at a time.
 - It's not yet possible to select individual states or provinces. (coming soon! 😄)
 
-![choropleth](https://github.com/prekijpatel/MetaMiner/blob/main/img/choropleth%20map%20SS.png)
+![choropleth](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/choropleth%20map%20SS.png)
 
 ---
 ### Assembly-Level 📊
@@ -65,7 +65,7 @@ These levels reflect the continuity and completeness of the genome assembly. The
 
 At the top of the bar chart, there is a row of _checkboxes_. These can be used to select specific assembly levels, depending on your need.
 
-![assembly_level](https://github.com/prekijpatel/MetaMiner/blob/main/img/Assembly%20SS.png)
+![assembly_level](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/Assembly%20SS.png)
 
 ---
 
@@ -76,11 +76,11 @@ Assemblies submitted to NCBI are usually annotated by either:
 - RefSeq
 - or a _custom annotation_ provided by the submitter.
 
-In most cases, both GenBank and RefSeq annotations are available for the same assembly. This introduces _redundancy_ in the metadata and can confuse downstream processing. To deal with this, MetaMiner automatically _removes_ the GenBank version from the refined dataset whenever both are present—_retaining only the RefSeq annotation_. This ensures cleaner and more consistent metadata. (Don't worry—the original GenBank entries are still saved in the raw dataset when we need them.)
+In most cases, both GenBank and RefSeq annotations are available for the same assembly. This introduces _redundancy_ in the metadata and can confuse downstream processing. To deal with this, bgMetaMiner automatically _removes_ the GenBank version from the refined dataset whenever both are present—_retaining only the RefSeq annotation_. This ensures cleaner and more consistent metadata. (Don't worry—the original GenBank entries are still saved in the raw dataset when we need them.)
 
 Here as well, the _checkboxes_ above the chart can be used to choose the needed annotation sources.
 
-![annotation_from](https://github.com/prekijpatel/MetaMiner/blob/main/img/Annotation%20SS.png)
+![annotation_from](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/Annotation%20SS.png)
 
 ---
 
@@ -88,7 +88,7 @@ Here as well, the _checkboxes_ above the chart can be used to choose the needed 
 
 This line chart visualizes the _number of genomes submitted over the years_. It’s especially useful when paired with the `year-range slider`, allowing you to filter the dataset by specific submission years and observe trends over time—like spikes in submissions during outbreak events.
 
-![submission_years](https://github.com/prekijpatel/MetaMiner/blob/main/img/Submission%20year%20SS.png)
+![submission_years](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/Submission%20year%20SS.png)
 
 ---
 
@@ -99,7 +99,7 @@ This chart shows how different sequencing technologies (or their combinations) h
 * Each circle represents genome assemblies submitted in a given year that were sequenced using a specific technology.
 * The _position_ of the circle shows the year, and the _size_ reflects the **log-transformed count** of assemblies.
 
-![Sequencing Technologies](https://github.com/prekijpatel/MetaMiner/blob/main/img/Sequencing%20Tech%20SS.png)
+![Sequencing Technologies](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/Sequencing%20Tech%20SS.png)
 
 _Note: Bubble sizes are on a **log scale**, so even small differences in size can mean big differences in actual counts. Please interpret carefully!_
 
@@ -116,7 +116,7 @@ So, to keep things streamlined:
 * We grouped all values **above 5000×** into a single bin labeled `>5000×`, which you can choose to include or exclude using a *checkbox above the chart*.
 * Assemblies *without any reported coverage depth* are also accounted for. These are *included by default*, but there's a separate checkbox to exclude them as well. A small note on the side of the chart tells you how many assemblies are missing coverage data, so you can make informed filtering decisions.
 
-![Coverage Depth](https://github.com/prekijpatel/MetaMiner/blob/main/img/Coverage%20SS.png)
+![Coverage Depth](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/Coverage%20SS.png)
 
 ---
 
@@ -131,7 +131,7 @@ Above the plot, there are also:
 * **Two sliders** to filter assemblies based on specific *ANI identity* and *ANI coverage* ranges. The selected range is displayed right below for quick feedback.
 * **checkbox** to include or exclude assemblies *lacking ANI data*.
 
-![ANI ID Coverage](https://github.com/prekijpatel/MetaMiner/blob/main/img/ANI%20SS.png)
+![ANI ID Coverage](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/ANI%20SS.png)
 
 ---
 
@@ -143,7 +143,7 @@ Each dot in the plot represents an assembly, and like before, the **color and sh
 
 You can use this plot and the `ANI Scatter Plot` to spot clusters of high-quality assemblies and navigate through filtering accordingly.
 
-![L50 N50](https://github.com/prekijpatel/MetaMiner/blob/main/img/L50%20N50%20SS.png) 
+![L50 N50](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/L50%20N50%20SS.png) 
 
 ---
 
@@ -157,7 +157,7 @@ As similar to others,
 * Use the *range sliders* above the plots to filter values.
 * Uncheck assemblies without respective annotation data using the checkbox.
 
-![Annotation summary](https://github.com/prekijpatel/MetaMiner/blob/main/img/CDS%20SS.png)
+![Annotation summary](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/CDS%20SS.png)
 
 
 This should help in gauging the general trends in gene content and catch extreme values that may signal errors or unique biology.
@@ -175,7 +175,7 @@ Just type in one or more keywords (separated by commas), and the dashboard will 
 
 > For example, if you're looking for projects that include *MDR* (multi-drug resistant) isolates, simply type `MDR` into the **Bioproject** filter. You’ll see those projects selected that matched your search.
 
-![Text Filters](https://github.com/prekijpatel/MetaMiner/blob/main/img/BioProject%20BioSample%20Filter%20SS.png)
+![Text Filters](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/BioProject%20BioSample%20Filter%20SS.png)
 
 These filters are particularly helpful when narrowing down large datasets to focus on specific projects or sample types.
 
@@ -191,8 +191,6 @@ This component is integrated with _four multi-select dropdown menus_ located nea
 
 Additionally, you can also filter based on the softmax confidence provided by classifier for each level.
 
-![Tree Map](
-<img width="1890" height="1012" alt="image" src="https://github.com/user-attachments/assets/77abbf6c-d3bf-45b6-b0d8-bd660caaa82e" />
-)
+![Tree Map](https://github.com/prekijpatel/bgMetaMiner/blob/main/img/isolation_source_tree_SS_with_softmax.png)
 
 ---
