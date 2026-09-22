@@ -1,6 +1,6 @@
 [Home](https://github.com/prekijpatel/MetaMiner/wiki)
 
-[Usage Guide](https://github.com/prekijpatel/MetaMiner/wiki/Usage-Guide)
+[Usage Guide for GUI](https://github.com/prekijpatel/bgMetaMiner/wiki/Usage-Guide-for-GUI)
 
 [How MetaMiner Works?](https://github.com/prekijpatel/MetaMiner/wiki/How-MetaMiner-Works%3F)
 
